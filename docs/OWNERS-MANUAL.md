@@ -1810,7 +1810,7 @@ The colored light blinks red in groups. Count the blinks in one group.
 | 1 | The cartridge's two processors are not talking to each other. | Switch off and on. If it stays, the cartridge has a fault. |
 | 2 | The part of the cartridge that answers the console is not running. | The same. |
 | 3 | The SD card: not in, not seated, not readable, or not formatted in a way the cartridge reads. | Switch off, take the card out and put it back. If that does not help, check the card in a computer and format it FAT32. The cartridge goes on trying while the menu shows; when it finds the card the list appears and the colored light goes back to normal. |
-| 6 | The console is not running the cartridge's menu. | Switch off, take the cartridge out and put it back firmly, switch on. |
+| 6 | The console is not running the cartridge's menu. | Press RESET on the console: the console can start before the cartridge is ready, at the first power-on after the cartridge went in or when it is switched off and on several times in a row. If the code comes back after a reset, switch off, take the cartridge out and put it back firmly, switch on. |
 | 7 | The menu runs, but its answers do not get back to the cartridge. | The same. |
 
 Four and five blinks are not used.

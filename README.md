@@ -25,11 +25,72 @@ The cartridge has a microSD card slot, a MIDI IN jack, a MIDI OUT jack and two L
 
 1. With the console off, insert the microSD card into the slot on the cartridge's top edge, contacts first, until it catches. Insert the cartridge into the console like a game.
 2. Connect the MIDI OUT of a keyboard or sequencer to the cartridge's MIDI IN. The jacks are on the top edge, above the markings OUT and IN.
-3. Turn the console on. The status LED on the back of the cartridge goes white, then blue, then cycles slowly through colors, and the TV shows the menu.
+3. Turn the console on. The status LED on the back of the cartridge goes white, then blue, then cycles slowly through colors, and the TV shows the menu. If the TV stays black and the status LED blinks red, press RESET on the console.
 4. Move the cursor to SUPER SOUND LAB with D-pad up/down and press A.
 5. Play on MIDI channel 1. By default it is an electric piano; channel 10 is the drum kit.
 6. Without a MIDI keyboard, press SELECT until the `PAD KEYS` page appears and play notes with the controller.
 7. Press START to return to the menu (on `PAD KEYS`, hold START). Turn the console off before removing the SD card.
+
+## Status LED and troubleshooting
+
+### Black screen at power-on
+
+If the TV stays black after the console is turned on and the status LED blinks red in groups of six, press RESET on the console. The menu then starts normally. Nothing on the SD card is affected.
+
+This happens when the console starts before the cartridge is ready. It has been seen at the first power-on after the cartridge was inserted, and when the console is turned off and on several times in a row. Leave the console off for a few seconds before turning it back on.
+
+### Status LED
+
+Both LEDs are on the back of the cartridge, facing away from the player. The status LED is the multicolor one.
+
+| Status LED | Meaning |
+| --- | --- |
+| White, steady | The cartridge is starting. |
+| Blue, steady | The cartridge is checking itself. |
+| Slow color cycle, never dark | All checks passed and the menu is running. |
+| Purple, steady | A program started from the menu is running. |
+| Colors following the music, over the purple | SUPER SOUND LAB is sounding. Each voice shows its note's color, brighter at higher level. |
+| Color flashes over the purple or the color cycle | MIDI is arriving at MIDI IN. Each note flashes in its own color, brighter at higher velocity. MIDI clock gives a short pale blink on every beat. |
+| Green, steady | All checks passed, but the menu is not running at this moment. Normal briefly while a program loads and during an update. If it stays green and the picture is frozen, press RESET on the console. |
+| Red, blinking in groups | A check failed. Count the blinks in one group and see the table below. |
+| Cyan, steady | The cartridge has power but did not find a running console. Turn the console off and on. |
+
+The second LED is steady while the console is reading the cartridge. It blinks about once a second when the cartridge has power and the console is not reading it. Fast blinking is normal during a firmware update and for a few seconds after; if it continues at any other time, turn the console off and on.
+
+### Red blink codes
+
+| Blinks | Failed check | Action |
+| --- | --- | --- |
+| 1 | The cartridge's two processors are not communicating. | Turn the console off and on. If the code stays, the cartridge has a fault. |
+| 2 | The part of the cartridge that answers the console is not running. | Same as 1. |
+| 3 | The SD card is not inserted, not seated, not readable, or not formatted in a way the cartridge reads. | Turn off, remove the SD card and reinsert it. If that does not help, check the card in a computer and format it FAT32. |
+| 6 | The console is not running the cartridge's menu. | Press RESET on the console (see Black screen at power-on). If the code returns after a RESET, turn off, remove the cartridge, reinsert it firmly, and turn on. |
+| 7 | The menu runs, but its answers do not get back to the cartridge. | Same as 6. |
+
+Four and five blinks are not used.
+
+### Common problems
+
+| Symptom | Action |
+| --- | --- |
+| Black screen at power-on, status LED blinking red six times | Press RESET on the console. |
+| `NO SD CARD`, `SD` indicator red | As for three red blinks. |
+| A program is on the SD card but not in the menu | It must be in the folder `roms`, with a name ending in `.sfc`, and 32 KB or less. |
+| Nothing arrives at MIDI IN | Watch `MIDI IN` on the menu while playing. If no indicator comes on, check the cable, its direction (the keyboard's OUT to the cartridge's IN) and the adapter. |
+| SUPER SOUND LAB: only the built-in sounds are available | The SD card was not read (check the `SD` indicator in the menu), or the sounds are still loading (`LOADING SOUNDS`). |
+| SUPER SOUND LAB: `NO ROOM` messages, or a `*` after a channel's sound | Sample memory is full. Unload an unused sample on `MY SOUNDS` (X). |
+| The screen goes black while a program is running | The console has shut the cartridge out. Press RESET on the console. If it happens again, send a fault report (below). |
+| SUPER SOUND LAB: a note does not stop, or one channel plays nothing | A note that does not stop: `VOICES` page, X. A channel that plays nothing: its mode is `OFF`; `CHANNELS` page, X. |
+
+### Sending a fault report
+
+1. In the menu, select `SETTINGS` and set `DEBUG FILE` to `ON`.
+2. Use the cartridge until the fault has occurred again.
+3. Turn the console off, put the SD card in a computer, and send the file `DEBUG.TXT` from its root folder with the report.
+
+If the cartridge does not reach the menu, create a plain text file named `cart.cfg` in the SD card's root folder on a computer, with the one line `DEBUG FILE = ON`. The cartridge then keeps the log from its next start. Setting the line to `OFF`, or deleting the file, turns the log off.
+
+The log has no dates, because the cartridge has no clock. Each line carries the seconds since power-on, and the starts are numbered.
 
 ## The menu
 
@@ -244,58 +305,6 @@ New firmware is a single file whose name ends in `.UPD`. The file for release 26
 **Do not turn the console off, press RESET or remove the cartridge while `UPDATING` is on the screen.**
 
 The menu shows the installed versions, for example `Z26 A9`: `Z` is the main firmware, and `A` is the firmware that connects the cartridge to the console. A version is only ever replaced by a higher one; there is no way back to an earlier version from the SD card. SUPER SOUND LAB shows the release it belongs to under its title (for example `V26`), which should be the number the menu shows after `Z`. If it is lower, copy the newer `SUPER SOUND LAB.SFC` to the SD card.
-
-## Status LED and troubleshooting
-
-Both LEDs are on the back of the cartridge, facing away from the player. The status LED is the multicolor one.
-
-| Status LED | Meaning |
-| --- | --- |
-| White, steady | The cartridge is starting. |
-| Blue, steady | The cartridge is checking itself. |
-| Slow color cycle, never dark | All checks passed and the menu is running. |
-| Purple, steady | A program started from the menu is running. |
-| Colors following the music, over the purple | SUPER SOUND LAB is sounding. Each voice shows its note's color, brighter at higher level. |
-| Color flashes over the purple or the color cycle | MIDI is arriving at MIDI IN. Each note flashes in its own color, brighter at higher velocity. MIDI clock gives a short pale blink on every beat. |
-| Green, steady | All checks passed, but the menu is not running at this moment. Normal briefly while a program loads and during an update. If it stays green and the picture is frozen, press RESET on the console. |
-| Red, blinking in groups | A check failed. Count the blinks in one group and see the table below. |
-| Cyan, steady | The cartridge has power but did not find a running console. Turn the console off and on. |
-
-The second LED is steady while the console is reading the cartridge. It blinks about once a second when the cartridge has power and the console is not reading it. Fast blinking is normal during a firmware update and for a few seconds after; if it continues at any other time, turn the console off and on.
-
-### Red blink codes
-
-| Blinks | Failed check | Action |
-| --- | --- | --- |
-| 1 | The cartridge's two processors are not communicating. | Turn the console off and on. If the code stays, the cartridge has a fault. |
-| 2 | The part of the cartridge that answers the console is not running. | Same as 1. |
-| 3 | The SD card is not inserted, not seated, not readable, or not formatted in a way the cartridge reads. | Turn off, remove the SD card and reinsert it. If that does not help, check the card in a computer and format it FAT32. |
-| 6 | The console is not running the cartridge's menu. | Turn off, remove the cartridge, reinsert it firmly, turn on. |
-| 7 | The menu runs, but its answers do not get back to the cartridge. | Same as 6. |
-
-Four and five blinks are not used.
-
-### Common problems
-
-| Symptom | Action |
-| --- | --- |
-| `NO SD CARD`, `SD` indicator red | As for three red blinks. |
-| A program is on the SD card but not in the menu | It must be in the folder `roms`, with a name ending in `.sfc`, and 32 KB or less. |
-| Nothing arrives at MIDI IN | Watch `MIDI IN` on the menu while playing. If no indicator comes on, check the cable, its direction (the keyboard's OUT to the cartridge's IN) and the adapter. |
-| SUPER SOUND LAB: only the built-in sounds are available | The SD card was not read (check the `SD` indicator in the menu), or the sounds are still loading (`LOADING SOUNDS`). |
-| SUPER SOUND LAB: `NO ROOM` messages, or a `*` after a channel's sound | Sample memory is full. Unload an unused sample on `MY SOUNDS` (X). |
-| The screen goes black while a program is running | The console has shut the cartridge out. Press RESET on the console. If it happens again, send a fault report (below). |
-| SUPER SOUND LAB: a note does not stop, or one channel plays nothing | A note that does not stop: `VOICES` page, X. A channel that plays nothing: its mode is `OFF`; `CHANNELS` page, X. |
-
-### Sending a fault report
-
-1. In the menu, select `SETTINGS` and set `DEBUG FILE` to `ON`.
-2. Use the cartridge until the fault has occurred again.
-3. Turn the console off, put the SD card in a computer, and send the file `DEBUG.TXT` from its root folder with the report.
-
-If the cartridge does not reach the menu, create a plain text file named `cart.cfg` in the SD card's root folder on a computer, with the one line `DEBUG FILE = ON`. The cartridge then keeps the log from its next start. Setting the line to `OFF`, or deleting the file, turns the log off.
-
-The log has no dates, because the cartridge has no clock. Each line carries the seconds since power-on, and the starts are numbered.
 
 ## Specifications and limits
 
