@@ -325,3 +325,16 @@ The menu shows the installed versions, for example `Z26 A9`: `Z` is the main fir
 
 - [Owner's manual](docs/OWNERS-MANUAL.md): the complete reference.
 - [MIDI implementation](docs/MIDI-IMPLEMENTATION.md): every MIDI message SUPER SOUND LAB recognizes.
+
+## Credits
+
+Super MIDI Station builds on these open projects and community resources.
+
+| Source | Used for | Link |
+| --- | --- | --- |
+| SuperCIC key, from the sd2snes project (ikari_01, borti4938) | The program in the cartridge's lockout key chip, under the GNU GPL. Its source is included in each release archive (`supercic-key.asm`) and is available on request. | https://github.com/mrehkopf/sd2snes |
+| SNES-LoROM-Cartridge-wo-Save (pdaehne) | Cartridge edge connector and board outline footprints. | https://github.com/pdaehne/SNES-LoROM-Cartridge-wo-Save |
+| SNES Development Wiki, SPC700 reference | The sound processor's instruction set. | https://wiki.superfamicom.org/spc700-reference |
+| snes_spc, as carried in the Snes9x source | Sound chip interpolation and envelope tables, used in the development tools. | https://github.com/snes9xgit/snes9x |
+| fullsnes (nocash) | SNES hardware: cartridge bus, registers, sound chip, lockout chip. | https://problemkaputt.de/fullsnes.htm |
+| anomie's SNES documents | CPU and PPU register behavior and timing. | https://www.romhacking.net/community/548/ |
