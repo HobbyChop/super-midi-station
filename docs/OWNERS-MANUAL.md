@@ -83,9 +83,9 @@ the face with the lettering toward you. That face is the front.
   higher up and to the right. The back also has openings over three of the
   chips; there is nothing to connect or adjust there.
 
-**The card** goes in from above, the end with the contacts first. Push it in
-until it catches; its end is then about level with the top edge. To take it
-out, push it in a little, let go, and pull it out.
+**The card** goes in from above, the end with the contacts first. Push it all
+the way in; its end is then about level with the top edge. To take it out,
+pull it straight out.
 
 **In the console** the cartridge sits like a game, with the lettering toward
 the front of the console. The card slot and the jacks stay within reach on
