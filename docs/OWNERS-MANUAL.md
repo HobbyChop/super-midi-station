@@ -219,6 +219,11 @@ take it.
 | --- | --- |
 | `DEBUG FILE` | `OFF` as the cartridge comes. `ON`: the cartridge keeps a record on its card, in the file `DEBUG.TXT`: a few lines at every start, and a line whenever something happens that should not. It is there for a fault report: see section 13. |
 
+Under `CONSOLE` the page shows what the console reports about itself: the
+version of its CPU (`CPU V1` or `CPU V2`), the versions of its two picture
+chips (`PPU V1/V3`, for example), and `NTSC 60HZ` or `PAL 50HZ`. This line
+works on any firmware. Include it with a fault report.
+
 The page needs firmware release 26 or later (the menu shows `Z26`). On older
 firmware it says `THE CART'S FIRMWARE IS OLDER THAN THIS PAGE: UPDATE IT`.
 

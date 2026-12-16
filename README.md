@@ -86,7 +86,7 @@ Four and five blinks are not used.
 
 1. In the menu, select `SETTINGS` and set `DEBUG FILE` to `ON`.
 2. Use the cartridge until the fault has occurred again.
-3. Turn the console off, put the SD card in a computer, and send the file `DEBUG.TXT` from its root folder with the report.
+3. Turn the console off, put the SD card in a computer, and send the file `DEBUG.TXT` from its root folder with the report, along with the `CONSOLE` line from the `SETTINGS` page.
 
 If the cartridge does not reach the menu, create a plain text file named `cart.cfg` in the SD card's root folder on a computer, with the one line `DEBUG FILE = ON`. The cartridge then keeps the log from its next start. Setting the line to `OFF`, or deleting the file, turns the log off.
 
@@ -240,6 +240,8 @@ Three pages for checking a MIDI setup, and a fourth that tests the cartridge. SE
 ## SETTINGS
 
 `SETTINGS` in the menu's list is the cartridge's own settings page. It has one setting, `DEBUG FILE`, which is `OFF` by default; A changes it. The page requires firmware release 26 or later. Set to `ON`, the cartridge keeps a log in the file `DEBUG.TXT` on the SD card: a few lines at every start, and a line whenever a fault occurs. See "Sending a fault report".
+
+Under `CONSOLE`, the page shows what the console reports about itself: the version of its CPU (`CPU V1` or `CPU V2`), the versions of its two picture chips (`PPU V1/V3`, for example), and whether it is an NTSC (`NTSC 60HZ`) or PAL (`PAL 50HZ`) console. Include this line with a fault report.
 
 ## MIDI reference
 
