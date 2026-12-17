@@ -642,16 +642,17 @@ in bytes and its state:
 | `BAD` | Not a file SUPER SOUND LAB can use |
 | `GM 12`, `DRUM 36` | A General MIDI sound or drum that was fetched from `/gm` because a channel or a song asked for it |
 
-Bottom line: `A:HEAR X:LOAD Y:DEL LR:PAGE`, and on a loaded sound
-`>:SET A:HEAR X:UNLOAD Y:DEL`. Every button works on every line.
+Bottom line: `>:HEAR X:LOAD Y:DEL LR:PAGE`, and on a loaded sound
+`A:SET >:HEAR X:UNLOAD Y:DEL`. (Until release 33 it was the other way
+about on this page: A played the sound and Right opened its settings.)
 
 | Button | What it does |
 | --- | --- |
 | Up, Down | Move the cursor |
 | L, R | A page (seven sounds) back, a page on |
-| A | Hear the sound, loaded or not |
+| Right | Hear the sound, loaded or not |
+| A | Open the settings of a loaded sound (`LOAD IT FIRST (X), THEN A` if it is not loaded) |
 | X | Load it, or take it out of memory again (`LOADED`, `UNLOADED: STILL ON THE CARD`). It stays on the card either way. |
-| Right | Open the settings of a loaded sound (`LOAD IT FIRST (X), THEN >` if it is not loaded) |
 | Y | Delete the sound from the card. It asks first: `DELETE BASS? A:YES B:NO`. A deletes it, and the WAV file it was made from. |
 
 After the last sound comes the line `FACTORY SOUNDS: PUT BACK` (Up from the
@@ -664,14 +665,14 @@ still there are left as they are.
 has stopped saying `LOADING SOUNDS`. `NO ROOM: UNLOAD ONE FIRST` means the
 sound memory is full.
 
-**A sound's settings.** Right on a loaded sound shows its settings in place
-of the list.
+**A sound's settings.** A on a loaded sound shows its settings in place of
+the list.
 
 Bottom line: `<>SET A:HEAR Y:UNDO B:DONE`
 
 | Line | What it sets |
 | --- | --- |
-| `PROGRAM`, on the top line after the sound's name | The sound's program number, 9 to 127 (see "Sounds and program numbers"). The page opens on `LEVEL`; Up from there reaches this line. |
+| `PROGRAM`, on the top line after the sound's name | The sound's program number, 9 to 127 (see "Sounds and program numbers"). The page opens with the cursor on this line. |
 | `LEVEL` | How loud the sound is beside the others, 0 to 127 |
 | `TUNE` | Its pitch in cents, up to two octaves either way |
 | `ATTACK` | How long a note takes to reach full level |
@@ -1059,8 +1060,8 @@ loaded sounds have the same number.
 - A sound keeps its number in its file: unloaded and loaded again, it has
   the same number, unless a loaded sound has taken it meanwhile. Then it
   gets the lowest number that is free.
-- To change a number, open the sound's settings on `MY SOUNDS` (Right) and
-  go Up to `PROGRAM`.
+- To change a number, open the sound's settings on `MY SOUNDS` (A): the
+  cursor is on `PROGRAM`. Left and Right change it.
 - A preset keeps the numbers of its sounds. Using the preset gives each
   sound the number it had when the preset was saved.
 

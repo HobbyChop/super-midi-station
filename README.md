@@ -148,7 +148,7 @@ The buttons have the same functions on every page except `PAD KEYS`, where every
 
 **`CHANNELS`.** D-pad up/down selects a channel, and A opens the list of every sound. L and R set the channel volume, and Y switches the channel's echo. X steps through three modes: polyphonic on the shared voices (the default), monophonic on a voice reserved for the channel, and off.
 
-**`MY SOUNDS`.** The page lists every sample in `/samples`, up to 1,024; 40 can be loaded at once. A auditions a sample, X loads or unloads it, Y deletes it from the SD card, and L and R move through the list a page at a time. D-pad right opens a loaded sample's settings: `PROGRAM` (its MIDI program number in bank 1, saved with a preset), `LEVEL`, `TUNE`, `ATTACK`, `DECAY`, `HOLDS AT`, `FADES IN` and `RELEASE`. To add your own samples:
+**`MY SOUNDS`.** The page lists every sample in `/samples`, up to 1,024; 40 can be loaded at once. D-pad right auditions a sample, X loads or unloads it, Y deletes it from the SD card, and L and R move through the list a page at a time. A opens a loaded sample's settings: `PROGRAM` (its MIDI program number in bank 1, saved with a preset), `LEVEL`, `TUNE`, `ATTACK`, `DECAY`, `HOLDS AT`, `FADES IN` and `RELEASE`. To add your own samples:
 
 - Copy WAV files (plain PCM, 8, 16 or 24 bits, mono or stereo) into `/samples`. The program converts them the next time it starts.
 - Put the root note at the end of the file name (`PIANO_C4.WAV`). Without it, the note stored in the WAV file is used, or middle C (C4).
