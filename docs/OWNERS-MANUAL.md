@@ -132,7 +132,7 @@ capitals or small letters.
 | `/midi` | Songs for SUPER SOUND LAB's `SONGS` page | `.mid` | Standard MIDI files, format 0 or 1, 100 KB at most. The first 24 tracks are played. Files timed in SMPTE frames are not played. Names up to 60 characters. |
 | `/spc` | Game music files for SUPER SOUND LAB. May hold folders, one level deep | `.spc` | Names up to 60 characters, folder names up to 12. |
 | `/sf2` | Sound fonts, for taking single sounds from on SUPER SOUND LAB's `GAME SOUNDS` page | `.sf2` | Names up to 60 characters. |
-| `/samples` | Your own sounds for SUPER SOUND LAB. You copy WAV files here; the cartridge adds a `.SMS` file for each sound | `.wav`, `.sms` | Names up to 23 characters. 96 files are listed (64 before release 30), 40 can be loaded at once. See "Your own WAV files" in section 6. |
+| `/samples` | Your own sounds for SUPER SOUND LAB. You copy WAV files here; the cartridge adds a `.SMS` file for each sound | `.wav`, `.sms` | Names up to 23 characters. Up to 1,024 sounds are listed (96 before release 33); 40 can be loaded at once. See "Your own WAV files" in section 6. |
 | `/gm` | The General MIDI sound set (`000.SMS` to `127.SMS`), the drum sounds, and the set's license, `LICENSE.TXT` | `.sms` | Comes on the card. Leave it as it is. |
 | `/loops` | Folders of loops for SUPER DRUM & BASS III, and WAV files to make loops of (section 7, "Adding your own loops") | `.lp`, `.wav`, inside a folder | 8 folders, names up to 8 characters. 255 loops in a folder, 900 in all. Loop names up to 12 characters. |
 | `/presets` | SUPER SOUND LAB's presets: the cartridge's own five, and yours. Written by the cartridge | `P01.SMP` to `P100.SMP` | 100 (20 before release 30) |
@@ -605,8 +605,8 @@ while it works; it takes a few seconds.
   saved twice.
 - To go back: `PRESETS`, `FACTORY`. The game's preset stays in the list.
 - `NO FREE PRESET: DELETE ONE`: all 100 presets are in use.
-  `MY SOUNDS LIST IS FULL`: `/samples` holds 96 sounds; delete some on
-  `MY SOUNDS`.
+  (Before release 33, `MY SOUNDS LIST IS FULL` meant `/samples` held 96
+  sounds, the most that could be listed.)
 
 A saved sound is on the card only. Load it on the `MY SOUNDS` page.
 `SAVED: LOADS WHEN YOU LEAVE` means it took the place of a loaded sound of
@@ -625,10 +625,13 @@ under the MIT license; that license is the file `LICENSE.TXT` in `/gm`.
 
 ### MY SOUNDS
 
-Everything in `/samples`. The first line shows how much sound memory the
-loaded sounds use and the cursor's place in the list, for example
-`LOADED 42.3K OF 49.8K  3/14`. Each line has the sound's name, its size in
-bytes and its state:
+Everything in `/samples`, in the order the files are on the card. The first
+line shows how much sound memory the loaded sounds use and the cursor's
+place in the list, for example `LOADED 42.3K OF 49.8K  3/14` (with 100
+sounds or more: `LOADED 42.3K/49.8K 120/150`). The list is read from the
+card a page at a time, so the card can hold far more sounds than fit in
+memory; 40 can be loaded at once. Each line has the sound's name, its size
+in bytes and its state:
 
 | State | Meaning |
 | --- | --- |
@@ -639,11 +642,13 @@ bytes and its state:
 | `BAD` | Not a file SUPER SOUND LAB can use |
 | `GM 12`, `DRUM 36` | A General MIDI sound or drum that was fetched from `/gm` because a channel or a song asked for it |
 
-Bottom line: `>:SET A:HEAR X:LOAD Y:DELETE`
+Bottom line: `A:HEAR X:LOAD Y:DEL LR:PAGE`, and on a loaded sound
+`>:SET A:HEAR X:UNLOAD Y:DEL`. Every button works on every line.
 
 | Button | What it does |
 | --- | --- |
 | Up, Down | Move the cursor |
+| L, R | A page (seven sounds) back, a page on |
 | A | Hear the sound, loaded or not |
 | X | Load it, or take it out of memory again (`LOADED`, `UNLOADED: STILL ON THE CARD`). It stays on the card either way. |
 | Right | Open the settings of a loaded sound (`LOAD IT FIRST (X), THEN >` if it is not loaded) |
@@ -666,6 +671,7 @@ Bottom line: `<>SET A:HEAR Y:UNDO B:DONE`
 
 | Line | What it sets |
 | --- | --- |
+| `PROGRAM`, on the top line after the sound's name | The sound's program number, 9 to 127 (see "Sounds and program numbers"). The page opens on `LEVEL`; Up from there reaches this line. |
 | `LEVEL` | How loud the sound is beside the others, 0 to 127 |
 | `TUNE` | Its pitch in cents, up to two octaves either way |
 | `ATTACK` | How long a note takes to reach full level |
@@ -678,13 +684,15 @@ Bottom line: `<>SET A:HEAR Y:UNDO B:DONE`
 | --- | --- |
 | Up, Down | Choose the line |
 | Left, Right | Change it by one step |
-| L, R | Down, up by ten on `LEVEL` and `RELEASE`, by 100 cents on `TUNE`, by one step on the others |
+| L, R | Down, up by ten on `PROGRAM`, `LEVEL` and `RELEASE`, by 100 cents on `TUNE`, by one step on the others |
 | A | Hear a note of the sound as it is now |
-| Y | Put everything back as it was when the page was opened: `AS IT WAS` |
+| Y | Put everything back as it was when the page was opened, the program number too: `AS IT WAS` |
 | B | Done. The changes are written into the sound's file: `KEPT WITH THE SOUND` |
 
 Leaving the page with SELECT keeps the changes too, and so does going back
-to the menu with START.
+to the menu with START. A program number is kept the moment it is changed.
+If another loaded sound has the number you move to, the two sounds exchange
+numbers.
 
 **Your own WAV files.** Copy WAV files into `/samples`. The next time
 SUPER SOUND LAB starts it converts each new file (the status line says `CONVERTING`
@@ -1043,6 +1051,22 @@ or a single coin. Left and Right go through them.
   when a channel or a MIDI file asks for it and shows on `MY SOUNDS` as
   `GM` or `DRUM` with a number. Until it has arrived, and if there is no
   room for it, the nearest built-in or factory sound plays in its place.
+
+**Program numbers of your sounds.** Every loaded sound of your own has a
+program number from 9 to 127, shown on `MY SOUNDS` (`LOADED P16`). No two
+loaded sounds have the same number.
+
+- A sound keeps its number in its file: unloaded and loaded again, it has
+  the same number, unless a loaded sound has taken it meanwhile. Then it
+  gets the lowest number that is free.
+- To change a number, open the sound's settings on `MY SOUNDS` (Right) and
+  go Up to `PROGRAM`.
+- A preset keeps the numbers of its sounds. Using the preset gives each
+  sound the number it had when the preset was saved.
+
+(Before release 33 a sound's number was its own for as long as the sound
+was on the card, loaded or not, and a card could hold only as many sounds
+as there were numbers.)
 
 How a program change picks a sound:
 

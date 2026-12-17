@@ -129,7 +129,7 @@ applies to the program changes that follow on that channel.
 | Bank (controller 0) | A program change picks |
 | --- | --- |
 | 0 | The General MIDI program of that number, 1 to 128. Its sound is fetched from the card's `/gm` folder; this takes a moment the first time. Until it has arrived, and if there is no room for it in sound memory, the nearest built-in or factory sound plays in its place. |
-| 1 and above | SUPER SOUND LAB's own list. Programs 1 to 8 are the built-in sounds: `SQUARE`, `SAW`, `TRIANGLE`, `SINE`, `PWM`, `SWEEP`, `SYNPAD`, `RESO`. A sound you have loaded has the number shown beside it on the `MY SOUNDS` page (`LOADED P16` is program 16). A number that belongs to no sound changes nothing. |
+| 1 and above | SUPER SOUND LAB's own list. Programs 1 to 8 are the built-in sounds: `SQUARE`, `SAW`, `TRIANGLE`, `SINE`, `PWM`, `SWEEP`, `SYNPAD`, `RESO`. A sound you have loaded has the number shown beside it on the `MY SOUNDS` page (`LOADED P16` is program 16), from 9 to 127. The number is set on the sound's settings page (`PROGRAM`) and saved with a preset; no two loaded sounds have the same one. A number that belongs to no loaded sound changes nothing. |
 
 On a drum-kit channel (section 8) a program change does not fetch a sound.
 It only sets the sound that plays for a key that has no drum.
