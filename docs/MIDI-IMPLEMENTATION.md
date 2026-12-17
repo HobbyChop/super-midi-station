@@ -75,7 +75,9 @@ together.
 
 **How notes get voices.** A new note takes a free voice, the one that has
 been idle longest. When none is free it takes a voice whose note is already
-fading out, and failing that the voice with the oldest note.
+fading out; failing that, the voice of a drum (or any sound that plays
+once) that is past its first 120 ms; and failing that, the voice with the
+oldest note.
 
 **Channel modes.** Each channel is in one of three modes. They are set with
 X on the `CHANNELS` page, or by the mode messages below, and are kept with
@@ -250,7 +252,10 @@ own pitch.
   own sound.
 - A closed hi-hat (key 42) or pedal hi-hat (key 44) stops an open hi-hat
   (key 46) that is still ringing on the same channel.
-- A drum that plays once plays to its end; note off does not cut it.
+- Every drum plays to its end; note off does not cut it. Toms, cymbals,
+  the open hi-hat and other ringing percussion die away over as much as
+  3 seconds, each on its own voice. (Release 29 or later with that
+  release's drum files in `/gm`. Before that, note off faded most drums out.)
 - Tuning messages and the `TUNING` setting do not move the drums.
 
 The names SUPER SOUND LAB shows for the General MIDI drum keys:

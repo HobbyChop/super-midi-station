@@ -106,9 +106,9 @@ To return to the menu from SUPER SOUND LAB, MIDI TOOLBOX or SETTINGS, press STAR
 
 ## SUPER SOUND LAB
 
-SUPER SOUND LAB is a synthesizer played from MIDI IN. It is multitimbral: it receives on all 16 MIDI channels at once, and each channel has its own sound, volume, pan, echo switch and mode. Polyphony is 8 voices across all channels. When all are in use, a new note steals the voice holding the oldest note.
+SUPER SOUND LAB is a synthesizer played from MIDI IN. It is multitimbral: it receives on all 16 MIDI channels at once, and each channel has its own sound, volume, pan, echo switch and mode. Polyphony is 8 voices across all channels. When all are in use, a new note takes the voice of a drum that is ringing out, if there is one, and otherwise the voice holding the oldest note.
 
-Its sounds come from four sources: eight built-in sounds (`SQUARE`, `SAW`, `TRIANGLE`, `SINE`, `PWM`, `SWEEP`, `SYNPAD`, `RESO`), factory sounds written to `/samples` at first start, user samples, and a General MIDI (GM) set in `/gm` that is loaded when a channel or a MIDI file calls for it. By default each channel has a different sound, with the drum kit on channel 10; this setup is also the preset `FACTORY`. All loaded samples share 49.8K of sample memory. When memory is full the screen reports `NO ROOM`: unload a sample on the `MY SOUNDS` page (X).
+Its sounds come from four sources: eight built-in sounds (`SQUARE`, `SAW`, `TRIANGLE`, `SINE`, `PWM`, `SWEEP`, `SYNPAD`, `RESO`), factory sounds written to `/samples` at first start, user samples, and a General MIDI (GM) set in `/gm` that is loaded when a channel or a MIDI file calls for it. By default each channel has a different sound, with the drum kit on channel 10; this setup is also the preset `FACTORY`. On the drum kit's channel every drum plays to its end regardless of the note's length; toms, cymbals and the open hi-hat ring for up to 3 seconds, each on its own voice, and a closed hi-hat stops an open one. All loaded samples share 49.8K of sample memory. When memory is full the screen reports `NO ROOM`: unload a sample on the `MY SOUNDS` page (X).
 
 ### Pages
 

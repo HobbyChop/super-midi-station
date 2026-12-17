@@ -356,6 +356,14 @@ channel, its sound, its volume, `OWN` or `OFF` if it is not sharing the
 voices, and `ECHO` if its notes go through the echo. Channel 10 starts as
 the drum kit and shows `DRUM KIT`.
 
+On the drum kit's channel every drum plays to its end, however short the
+note is: a pad or a sequencer that sends note off at once does not cut it.
+Toms, cymbals, the open hi-hat and other ringing percussion die away over
+as much as 3 seconds, each on a voice of its own, so several can ring at
+once. A closed hi-hat (key 42) or pedal hi-hat (key 44) stops an open
+hi-hat (key 46). This needs firmware release 29 or later and the drum
+files of that release in `/gm`.
+
 A `*` after a sound's name (`CELESTA *`) means that sound is not in sound
 memory: it is still being fetched from the card, or there is no room for it
 (below). Until it is in, another sound plays in its place.
@@ -418,7 +426,7 @@ The drum kit's channel has no list: `CH10 IS THE DRUM KIT`.
 
 | Message | Mode |
 | --- | --- |
-| `CH01: SHARES THE VOICES` | How every channel starts. Any number of notes, on whichever of the eight voices are free. When none is free the oldest note makes way. |
+| `CH01: SHARES THE VOICES` | How every channel starts. Any number of notes, on whichever of the eight voices are free. When none is free a drum that is ringing out makes way, and if there is none, the oldest note. |
 | `CH01: OWN VOICE (NUMBER 1)` | One note at a time, on a voice that only this channel uses. Nothing else can take that voice. Up to eight channels can have their own voice. |
 | `CH01: OFF, MIDI IN IGNORED` | Notes from MIDI IN on this channel are not played. |
 
@@ -928,7 +936,7 @@ The usual messages:
 
 | Message | What it does |
 | --- | --- |
-| Note on, note off, velocity | Play notes: eight at a time, the oldest makes way |
+| Note on, note off, velocity | Play notes: eight at a time; a ringing drum makes way first, then the oldest note |
 | Program change | Chooses the channel's sound (above) |
 | Bank select (controller 0) | 0: General MIDI numbers. 1: SUPER SOUND LAB's own list |
 | Pitch bend | Bends the channel's notes. The range starts at 2 semitones and is set with RPN 0 |
@@ -1788,7 +1796,8 @@ What each program does with MIDI:
 - **It does not run games.** A program is 32 KB at most.
 - The menu lists **16 programs**, in the card's own order.
 - The console's sound chip has **eight voices**. In SUPER SOUND LAB that is eight
-  notes at a time; the oldest note makes way for a new one.
+  notes at a time; a drum that is ringing out makes way for a new one, and
+  otherwise the oldest note.
 - SUPER SOUND LAB lists: 100 entries (MIDI files, game music files and folders
   together).
 - MIDI files: 100 KB, 24 tracks.
