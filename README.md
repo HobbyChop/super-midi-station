@@ -28,7 +28,7 @@ The cartridge has a microSD card slot, a MIDI IN jack, a MIDI OUT jack and two L
 3. Turn the console on. The status LED on the back of the cartridge goes white, then blue, then cycles slowly through colors, and the TV shows the menu. If the TV stays black and the status LED blinks red, press RESET on the console.
 4. Move the cursor to SUPER SOUND LAB with D-pad up/down and press A.
 5. Play on MIDI channel 1. By default it is an electric piano; channel 10 is the drum kit.
-6. Without a MIDI keyboard, press SELECT until the `PAD KEYS` page appears and play notes with the controller.
+6. Without a MIDI keyboard, open `PAD KEYS` from SUPER SOUND LAB's main menu and play notes with the controller.
 7. Press START to return to the menu (on `PAD KEYS`, hold START). Turn the console off before removing the SD card.
 
 ## Status LED and troubleshooting
@@ -102,7 +102,7 @@ The menu appears when the console is turned on. It lists the programs in `/roms`
 | A, B or START | Start the program under the cursor. |
 | SELECT | No function in the menu. |
 
-To return to the menu from SUPER SOUND LAB, MIDI TOOLBOX or SETTINGS, press START. From SUPER DRUM & BASS III, open the `SET` tab, go to `CART MENU`, and hold A for one second. Turning the console off and on always brings up the menu. The console's RESET button restarts the running program; it does not return to the menu.
+To return to the menu from MIDI TOOLBOX or SETTINGS, press START. From SUPER SOUND LAB, go to its main menu (SELECT) and press START twice. From SUPER DRUM & BASS III, open the `SET` tab, go to `CART MENU`, and hold A for one second. Turning the console off and on always brings up the menu. The console's RESET button restarts the running program; it does not return to the menu.
 
 ## SUPER SOUND LAB
 
@@ -112,19 +112,21 @@ Its sounds come from four sources: eight built-in sounds (`SQUARE`, `SAW`, `TRIA
 
 ### Pages
 
-SUPER SOUND LAB has nine pages in a ring. A help line at the bottom of each page names that page's button functions.
+SUPER SOUND LAB starts at its `MAIN MENU`, which lists eleven pages. Move the cursor with the D-pad and press A to open a page; SELECT returns to the main menu from any page. A help line at the bottom of each page names that page's button functions. (Before release 30 the pages were a ring that SELECT stepped through.)
 
 | Page | Function |
 | --- | --- |
-| `VOICES` | Shows what each of the eight voices is playing. X stops every sounding note. |
 | `CHANNELS` | One line per MIDI channel: sound, volume, echo switch and mode. |
-| `SONGS` | The player for MIDI files and SPC files. |
-| `GAME SOUNDS` | Takes single samples from an SPC file or a SoundFont. |
+| `PRESETS` | One hundred slots for complete setups (twenty before release 30). |
 | `MY SOUNDS` | The samples in `/samples`: audition, load, unload, edit and delete. |
-| `ECHO+OPTIONS` | The echo, `MASTER LEVEL`, `TUNING` and `MIDI THRU`. |
+| `GAME SOUNDS` | Takes samples from an SPC file or a SoundFont, one at a time or a whole SPC file's set as a preset. |
+| `SONGS` | The player for MIDI files and SPC files. |
 | `PAD KEYS` | The controller as an eight-note keyboard. |
-| `PRESETS` | Twenty slots for complete setups. |
+| `VOICES` | Shows what each of the eight voices is playing. X stops every sounding note. |
 | `VISUALS` | Graphics that move with the music. |
+| `MIDI CC` | A reference list of every MIDI CC the program responds to, by number. |
+| `FX` | The echo, and which channels send to it. |
+| `OPTIONS` | `MASTER LEVEL`, `TUNING`, `MIDI THRU` and `LEVELS AHEAD`. |
 
 ### Controls
 
@@ -132,12 +134,12 @@ The buttons have the same functions on every page except `PAD KEYS`, where every
 
 | Button | Function |
 | --- | --- |
-| SELECT | Next page. With SELECT held, L and R turn to the previous and next page. |
-| START | Return to the menu; the setup is saved first. On `PAD KEYS`, hold START. |
+| SELECT | Return to the main menu. On the main menu, return to the last page. |
+| START | On the main menu: leave for the cartridge's menu. It asks first (`EXIT? START:YES  B:NO`); START again confirms, and the setup is saved. On every other page START does nothing. |
 | D-pad up/down | Move the cursor. |
 | D-pad left/right | Change the item under the cursor, or move through a list one screen at a time. |
 | A | Act on the item under the cursor: audition, play, open or use it. |
-| B | Back. B never changes anything. |
+| B | Back: out of a folder, file or list, and from a page's top level to the main menu. B never changes anything. |
 | X | The page's second action, named on the help line. |
 | Y | A switch (for example the echo), or delete. Delete asks for confirmation. |
 | L, R | The page's other setting, named on the help line. |
@@ -152,13 +154,13 @@ The buttons have the same functions on every page except `PAD KEYS`, where every
 - Put the root note at the end of the file name (`PIANO_C4.WAV`). Without it, the note stored in the WAV file is used, or middle C (C4).
 - A loop point stored in the WAV file is used; without one, the sample plays as a one-shot. The maximum length is 16,000 samples.
 
-**`GAME SOUNDS`.** The page lists the SPC files in `/spc` and the SoundFonts in `/sf2`. A opens a file; in it, A auditions a sample and X saves it to `/samples`, to be loaded on `MY SOUNDS`.
+**`GAME SOUNDS`.** The page lists the SPC files in `/spc` and the SoundFonts in `/sf2`. A opens a file; in it, A auditions a sample and X saves it to `/samples`, to be loaded on `MY SOUNDS`. In an SPC file, Y then A sets up the whole file at once (release 30 or later): its samples are saved and loaded, one is put on each MIDI channel, and the result is kept as a preset named after the game's folder and the file. The sounds that were loaded before are unloaded; the preset `FACTORY` brings the factory setup back. If more of the file's samples would fit without the memory kept for the drum kit, Y offers a choice (`A:34+DRUMS  X:39 NO DRUMS`); after X, channel 10 is silent, and Y then A sets the file up again with room for the drums.
 
 **`SONGS`.** The page lists the MIDI files in `/midi`, then the SPC files in `/spc`. A plays the file under the cursor, X stops, and L and R select the previous or next song. A MIDI file plays on the program's own sounds. An SPC file takes over the sound chip completely: nothing else sounds until X ends it.
 
 An SPC file loops indefinitely and cannot be paused. Y sets `AUTO`, which moves to the next song after 1, 2, 3 or 5 minutes. A few SPC files cannot be ended by the cartridge; the screen then says to reset the console.
 
-**`ECHO+OPTIONS`.** The console's sound chip has a single echo (delay) shared by all eight voices; each channel has a switch that sends its notes to it. The page sets the echo's delay time (`ECHO DELAY`), level (`ECHO AMOUNT`) and feedback (`ECHO REPEATS`), the program's output level (`MASTER LEVEL`, `60%` by default; at `100%` a dense arrangement can distort) and the master tuning (`TUNING`). With `MIDI THRU` on, what arrives at MIDI IN is also sent from MIDI OUT while the program is running; do not connect MIDI OUT back to MIDI IN with it on. The owner's manual describes the remaining settings.
+**`FX` and `OPTIONS`.** (One page, `ECHO+OPTIONS`, before release 30.) The console's sound chip has a single echo (delay) shared by all eight voices; each channel has a switch that sends its notes to it. `FX` sets the echo's delay time (`ECHO DELAY`), level (`ECHO AMOUNT`) and feedback (`ECHO REPEATS`). `OPTIONS` sets the program's output level (`MASTER LEVEL`, `60%` by default; at `100%` a dense arrangement can distort) and the master tuning (`TUNING`). With `MIDI THRU` on, what arrives at MIDI IN is also sent from MIDI OUT while the program is running; do not connect MIDI OUT back to MIDI IN with it on. The owner's manual describes the remaining settings.
 
 **`PAD KEYS`.** The controller plays one octave of a scale at a fixed velocity of 100, and the notes are also sent from MIDI OUT. X, D-pad down, D-pad up, Y, A, D-pad right, D-pad left and B play the 1st through 8th notes of the scale. Holding L raises every note a half step; holding R lowers every note a half step. With L and R both held, the D-pad sets the key and the octave, X and Y the scale, and A and B the MIDI channel.
 
@@ -257,11 +259,17 @@ SUPER SOUND LAB receives the following on all sixteen channels. For on/off contr
 | CC 1 (mod wheel) | Vibrato depth. |
 | CC 7 (volume), CC 11 (expression), CC 10 (pan) | Channel level, and pan (64 is center). |
 | CC 64 (sustain pedal), CC 66 (sostenuto) | Hold notes. |
+| CC 2, CC 4, CC 79 | Tremolo depth, auto-pan depth, and the LFO rate for both. |
+| CC 78, CC 77 | Vibrato delay and vibrato fade-in. |
+| CC 73, CC 75 | Swell time (a slow attack) and fall time (a linear decay to silence while the key is held). |
+| CC 69 | Pitch modulation of the note by the next lower voice. |
+| CC 70 | Sample start offset, for samples loaded from the card. |
+| CC 92, CC 94, CC 95 | Echo level, feedback and tone, until the MIDI file ends or the echo is set on `FX`. CC 91 and CC 93 are ignored. |
 | CC 102 | The channel's echo switch. |
 | CC 120, CC 123, CC 121 | All sound off, all notes off, reset all controllers. |
 | Aftertouch; MIDI clock, Start, Continue, Stop | Not recognized. SUPER SOUND LAB does not sync to MIDI clock. |
 
-SUPER SOUND LAB sends only the notes of its `PAD KEYS` page and, with `MIDI THRU` on, what arrives at MIDI IN. CCs 9, 14 to 31, 41, 46 to 63 and 104 to 119 write directly to the sound chip's registers; do not send them unless you intend to. The full chart, with the remaining CCs, mode messages, RPN, NRPN and system exclusive, is in [docs/MIDI-IMPLEMENTATION.md](docs/MIDI-IMPLEMENTATION.md).
+SUPER SOUND LAB sends only the notes of its `PAD KEYS` page and, with `MIDI THRU` on, what arrives at MIDI IN. CCs 9, 14 to 31, 41, 46 to 63 and 104 to 119 write directly to the sound chip's registers; do not send them unless you intend to. The `MIDI CC` page lists every CC by number on screen. The full chart, with ranges, mode messages, RPN, NRPN and system exclusive, is in [docs/MIDI-IMPLEMENTATION.md](docs/MIDI-IMPLEMENTATION.md).
 
 ## The SD card
 

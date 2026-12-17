@@ -58,7 +58,7 @@ O: yes. X: no.
 | | Active sensing | X | X | |
 | | System reset | X | X | |
 
-Notes: with `MIDI THRU` set to `ON` on the `ECHO+OPTIONS` page, what arrives
+Notes: with `MIDI THRU` set to `ON` on the `OPTIONS` page, what arrives
 at MIDI IN is also sent from MIDI OUT while SUPER SOUND LAB is running: channel
 messages (each with its status byte written out), real-time messages, and
 system exclusive messages of up to 560 bytes. Song position, song select,
@@ -142,6 +142,8 @@ It only sets the sound that plays for a key that has no drum.
 | --- | --- | --- | --- |
 | 0 | Bank select | Chooses what program changes mean (section 4) | 0: General MIDI. 1 and above: SUPER SOUND LAB's list. A channel whose sound is one of your own (not a built-in, factory or General MIDI sound) starts at 1, every other channel at 0 |
 | 1 | Modulation | Vibrato depth | 0 to 127: none to 50 cents either way. Starts at 0 |
+| 2 | Tremolo depth | The level of each note dips and returns, at the rate set with controller 79, starting when the note starts | 0 to 127: none, to all the way down to silence. 64 dips to half. Starts at 0 |
+| 4 | Auto-pan depth | The channel's notes move left and right around its pan position, at the rate set with controller 79. Not used while controller 89 is on | 0 to 127: none, to all the way from left to right. Starts at 0 |
 | 5 | Portamento time | How long a glide takes. Controller 37 adds fine steps | 0 to 127: none to about 5 seconds. The low values are very short: 64 is about 1.25 seconds. Starts at 0 |
 | 6 | Data entry | Sets the parameter chosen with controllers 98 to 101 (section 6) | |
 | 7 | Volume | The channel's level | 0 to 127. Starts at 100 |
@@ -157,10 +159,17 @@ It only sets the sound that plays for a key that has no drum.
 | 65 | Portamento | On: each new note glides from the note before it on the channel | On or off |
 | 66 | Sostenuto | On: holds the notes that are down at that moment, and only those | On or off |
 | 68 | Legato | On: a new note while another of the channel sounds moves its pitch without starting it again | On or off |
+| 69 | Pitch modulation | On: the pitch of the channel's notes is modulated by the output of the next lower voice (the sound chip's pitch modulation). See the notes below the table | On or off. Starts off |
+| 70 | Sample start | Where in its sample a note begins. Only for a sound made of one sample that came from the card; built-in sounds and drums always start at the beginning | 0 to 127: from the beginning to 127/128 of the way through, to the nearest 16 samples. Starts at 0 |
 | 71 | Resonance | The resonance of the sounds `PWM`, `SWEEP`, `SYNPAD` and `RESO`. No effect on other sounds | 64 leaves the sound as it is; 0 is a quarter, 127 nearly four times. Starts at 64 |
 | 72 | Release time | How long a note takes to die away after note off | 0: the sound's own release. 1 to 127: from 40 ms to about 4 seconds. Starts at 0 |
+| 73 | Swell time | A note rises to its level over this time: quickly for the first three quarters of the rise, slowly for the rest | 0: off. 1 to 127: from 4 ms to about 7 seconds, in 31 steps. Starts at 0 |
 | 74 | Brightness | The filter cutoff of the same four sounds. No effect on other sounds | 64 leaves the sound as it is; 0 is four octaves lower, 127 nearly four higher. Starts at 64 |
+| 75 | Fall time | Once a note is at its level (after the swell, if there is one) it falls in a straight line to silence over this time, whether or not the key is held | 0: off. 1 to 127: from 2 ms to about 4 seconds, in 31 steps. Starts at 0 |
 | 76 | Vibrato rate | How fast the vibrato is | 0 to 127: 1 to 15 times a second. Starts at 81, about 5.6 a second |
+| 77 | Vibrato fade-in | How long the vibrato takes to reach its depth once it begins | 0 to 127, in steps of 16 ms: none to about 2 seconds. Starts at 0 |
+| 78 | Vibrato delay | How long a note sounds before its vibrato begins | 0 to 127, in steps of 16 ms: none to about 2 seconds. Starts at 0 |
+| 79 | Tremolo and auto-pan rate | How fast the tremolo and the auto-pan are | 0 to 127: 1 to 15 times a second. Starts at 64, about 3.9 a second |
 | 81 | Attack | The channel's own envelope: how fast a note comes up. Used while controller 83 is on | 0 fastest, 127 slowest, in 16 steps. Starts at 0 |
 | 82 | Decay | How fast it then falls to the sustain level | 0 fastest, 127 slowest, in 8 steps. Starts at 0 |
 | 83 | Own envelope | On: controllers 81, 82, 85 and 86 take the place of the sound's own envelope | On or off. Starts off |
@@ -170,17 +179,56 @@ It only sets the sound that plays for a key that has no drum.
 | 87 | Noise pitch | The pitch of the noise (one setting for all channels) | 0 to 127, in 32 steps |
 | 89 | Use left and right levels | On: controllers 12 and 13 set the two sides, and pan is not used | On or off. Starts off |
 | 90 | Echo delay | Sets the echo's delay at once. The echo is silent for a third of a second while it changes | Value divided by 8, in steps of 16 ms; sound memory limits it to 80 ms (values 40 and above). Values 0 to 7 switch the echo off |
+| 92 | Echo amount | Sets `ECHO AMOUNT` for the time being (see the notes below the table) | 0 to 127: 0 to 10 |
+| 94 | Echo repeats | Sets `ECHO REPEATS` for the time being | 0 to 127: 0 to 10 |
+| 95 | Echo tone | Sets `ECHO TONE` for the time being | 0 to 127 in eleven steps, in the page's order: `BRIGHT`, `WARM`, `DARK`, then the eight bands |
 | 98, 99 | NRPN, low and high | Choose a non-registered parameter (section 6) | |
 | 100, 101 | RPN, low and high | Choose a registered parameter (section 6) | |
 | 102 | Echo | On: the channel's notes go through the echo | On or off. Kept with your setup |
 | 103 | Noise | On: the channel's notes are noise instead of their sound | On or off. Starts off |
 | 120 | All sound off | Stops the channel's notes at once | Any value |
-| 121 | Reset all controllers | Pitch bend to the middle, modulation to 0, expression to 127; sustain, sostenuto, legato and portamento off; no parameter chosen | Any value |
+| 121 | Reset all controllers | Pitch bend to the middle, modulation to 0, expression to 127; tremolo and auto-pan depth to 0; sustain, sostenuto, legato, portamento and pitch modulation off; no parameter chosen. On any channel, it also returns the echo to the `FX` page's settings (see the notes below the table) | Any value |
 | 123 | All notes off | Stops the channel's notes at once | Any value |
 | 124, 125, 126, 127 | Omni off, omni on, mono, poly | Channel modes (section 2) | |
 
-Controller 90 does not change the `DELAY` setting of the `ECHO+OPTIONS`
+Controller 90 does not change the `DELAY` setting of the `FX`
 page, which is the one kept on the card.
+
+**The echo's amount, repeats and tone (92, 94, 95).** The sound chip has
+one echo for all channels, so these act on all of them, whatever channel
+they arrive on. They take the place of the `FX` page's settings without
+changing them, and last until the MIDI file that sent them ends, until a
+setting is changed on the `FX` page, until controller 121 (reset all
+controllers) arrives on any channel, or until SUPER SOUND LAB is left. They
+are heard once a channel has its echo on (controller 102). Controllers 91
+and 93, where reverb and chorus levels are usually sent, are ignored on
+purpose: most MIDI files set them on every channel, and each would have
+set the one echo.
+
+**Swell and fall (73, 75).** While either is not 0 it takes the place of
+the sound's own envelope, and of the envelope of controllers 81 to 86. The
+release after note off is not changed. Both act on notes that start after
+the controller arrives.
+
+**Pitch modulation (69).** The sound chip modulates a voice by its lower
+neighbor: voice 2 by voice 1, voice 3 by voice 2, and so on. Voice 1 is
+never modulated. To choose the pair, give two channels a voice of their own
+(controller 126, or X on the `CHANNELS` page): they get voices in channel
+order, so the higher of two neighboring channels is modulated by the lower
+one. On a channel that shares the voices, the note is modulated by
+whatever the voice below it is playing. The `VOICES` page shows which voice
+a note is on. Controller 14 (section 9) sets the same switches by voice.
+
+**Tremolo, auto-pan, vibrato delay and fade-in (2, 4, 79, 78, 77)** are
+worked out by the cartridge, not the sound chip, so they need no voice of
+their own and work with every sound.
+
+None of the controllers in these four notes is kept with your setup: each
+starts at the value given every time SUPER SOUND LAB starts. What a MIDI
+file sets is taken back when the file ends.
+
+The `MIDI CC` page of SUPER SOUND LAB lists every controller in this
+document by number.
 
 The controllers in section 9 write to the sound chip. Every controller not
 named here or there is ignored (section 10).
@@ -228,7 +276,7 @@ accepted as well, and the other way round.
 
 A tuning applies to all of SUPER SOUND LAB, whatever channels the message names,
 and is heard at once on notes already sounding. Drum-kit channels are left
-alone. X on the `ECHO+OPTIONS` page undoes every tuning that came in over
+alone. X on the `OPTIONS` page undoes every tuning that came in over
 MIDI.
 
 Every other system exclusive message is ignored.
@@ -329,9 +377,8 @@ voices 1 to 8. On channels 9 to 16 these controllers do nothing.
 ## 10. What is ignored
 
 - Polyphonic pressure and channel pressure.
-- Controllers 2, 4, 8, 32, 33, 34, 36, 39, 40, 42, 43, 67, 69, 73, 75, 77,
-  78, 79, 91 to 97 and 122. Controllers 3, 35, 80 and 88 do nothing
-  (section 9). Controller 70 is taken in and has no effect in SUPER SOUND LAB.
+- Controllers 8, 32, 33, 34, 36, 39, 40, 42, 43, 67, 91, 93, 96, 97 and
+  122. Controllers 3, 35, 80 and 88 do nothing (section 9).
 - Program changes to a number in SUPER SOUND LAB's own list that no sound has.
 - System exclusive messages other than those in section 7, and any longer
   than 560 bytes.

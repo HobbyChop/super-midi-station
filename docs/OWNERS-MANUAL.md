@@ -99,8 +99,9 @@ top. The lights are on the side that faces away from you.
    blue, then starts changing color in a slow rhythm. The TV shows the menu
    with the list of programs on the card.
 3. Move the cursor with Up and Down. Press A to start a program.
-4. To come back to the menu, press START (in SUPER DRUM & BASS III: open the
-   `SET` tab, go to `CART MENU` and hold A for a second).
+4. To come back to the menu, press START (in SUPER SOUND LAB: on its main
+   menu, START and START again; in SUPER DRUM & BASS III: open the `SET`
+   tab, go to `CART MENU` and hold A for a second).
 5. Switch the console off before you take the card out.
 
 ## 3. The SD card
@@ -131,10 +132,10 @@ capitals or small letters.
 | `/midi` | Songs for SUPER SOUND LAB's `SONGS` page | `.mid` | Standard MIDI files, format 0 or 1, 100 KB at most. The first 24 tracks are played. Files timed in SMPTE frames are not played. Names up to 60 characters. |
 | `/spc` | Game music files for SUPER SOUND LAB. May hold folders, one level deep | `.spc` | Names up to 60 characters, folder names up to 12. |
 | `/sf2` | Sound fonts, for taking single sounds from on SUPER SOUND LAB's `GAME SOUNDS` page | `.sf2` | Names up to 60 characters. |
-| `/samples` | Your own sounds for SUPER SOUND LAB. You copy WAV files here; the cartridge adds a `.SMS` file for each sound | `.wav`, `.sms` | Names up to 23 characters. 64 files are listed, 40 can be loaded at once. See "Your own WAV files" in section 6. |
+| `/samples` | Your own sounds for SUPER SOUND LAB. You copy WAV files here; the cartridge adds a `.SMS` file for each sound | `.wav`, `.sms` | Names up to 23 characters. 96 files are listed (64 before release 30), 40 can be loaded at once. See "Your own WAV files" in section 6. |
 | `/gm` | The General MIDI sound set (`000.SMS` to `127.SMS`), the drum sounds, and the set's license, `LICENSE.TXT` | `.sms` | Comes on the card. Leave it as it is. |
 | `/loops` | Folders of loops for SUPER DRUM & BASS III, and WAV files to make loops of (section 7, "Adding your own loops") | `.lp`, `.wav`, inside a folder | 8 folders, names up to 8 characters. 255 loops in a folder, 900 in all. Loop names up to 12 characters. |
-| `/presets` | SUPER SOUND LAB's presets: the cartridge's own five, and yours. Written by the cartridge | `P01.SMP` to `P20.SMP` | 20 |
+| `/presets` | SUPER SOUND LAB's presets: the cartridge's own five, and yours. Written by the cartridge | `P01.SMP` to `P100.SMP` | 100 (20 before release 30) |
 | `/views` | More views for SUPER SOUND LAB's `VISUALS` page | `.vw` | Made for one version of SUPER SOUND LAB. Up to 10; a file made for another version is left out. |
 | `/sprites` | Savestates of games, for the characters on SUPER SOUND LAB's `VISUALS` page | `.zst`, `.zs1` to `.zs9`, `.z10` to `.z99` | Savestates made by the emulator ZSNES only. The first 24 are listed. Names up to 40 characters with the ending. See "Characters from a game" in section 6. |
 | top folder | Firmware update files | `.upd` | See section 10. |
@@ -148,7 +149,7 @@ come first, then the game music files and folders. If `/midi` alone holds
 | File | Written by | Holds |
 | --- | --- | --- |
 | `/synth.cfg` | SUPER SOUND LAB | Your setup (section 9) |
-| `/presets/P01.SMP` ... `P20.SMP` | SUPER SOUND LAB | The presets: the cartridge's own five, and yours. `/presets/FACTORY.OK` marks that the cartridge's own have been written. |
+| `/presets/P01.SMP` ... `P100.SMP` | SUPER SOUND LAB | The presets: the cartridge's own five, and yours. `/presets/FACTORY.OK` marks that the cartridge's own have been written. |
 | `/visuals.cfg` | SUPER SOUND LAB | What the `VISUALS` page shows: the view, which views have the figures, the savestate and the character |
 | `/samples/NAME.SMS` | SUPER SOUND LAB | A sound in the form the sound chip plays: the factory sounds, sounds converted from your WAV files, sounds saved from a game music file or a sound font. `/samples/FACTORY.OK` marks that the factory sounds have been written. |
 | `/breaks.sav` | SUPER DRUM & BASS III | Loop patterns and loop songs |
@@ -229,7 +230,9 @@ firmware it says `THE CART'S FIRMWARE IS OLDER THAN THIS PAGE: UPDATE IT`.
 
 ### Coming back to the menu
 
-- SUPER SOUND LAB, MIDI TOOLBOX and SETTINGS: press START.
+- SUPER SOUND LAB: on its main menu (SELECT takes you there), press START,
+  and START again to its question.
+- MIDI TOOLBOX and SETTINGS: press START.
 - SUPER DRUM & BASS III: `SET` tab, `CART MENU`, hold A for a second.
 - Switching the console off and on always brings the menu.
 - The console's RESET button starts the running program again. It does not
@@ -284,28 +287,59 @@ always come back to it (see `PRESETS`).
 - A status line. While sounds are being sent to the console's sound memory
   it reads `LOADING SOUNDS` with a percentage. The built-in sounds can be
   played during that time.
-- The name of the page and, at the right-hand end of the same line, which of
-  the nine pages it is: `PAGE 2/9`.
+- The name of the page: `MAIN MENU`, or the page you opened from it.
 - Eight lines of text for the page, and `MIDI IN` with lamps, the last
   message and the keyboard, as in the menu.
 - A line that says what the buttons do on this page. A message from
 SUPER SOUND LAB takes its place until you press the next button. The manual calls
   it the bottom line.
-- Under it, a line that is the same on every page:
-  `SELECT:NEXT PAGE  START:MENU`.
+- Under it, a line that says what SELECT and START do:
+  `SELECT:MAIN MENU` on a page, `SELECT:BACK       START:EXIT` on the main
+  menu.
 
-### Pages
+### The main menu and the pages
 
-SUPER SOUND LAB has nine pages, in a ring.
+SUPER SOUND LAB starts at its main menu, which lists its eleven pages in
+two columns.
 
-| Button | What it does |
+| On the main menu | |
 | --- | --- |
-| SELECT | Next page: `VOICES`, `CHANNELS`, `SONGS`, `GAME SOUNDS`, `MY SOUNDS`, `ECHO+OPTIONS`, `PAD KEYS`, `PRESETS`, `VISUALS`, and round again |
-| SELECT held, then L | The page before. L held and then SELECT does the same. |
-| SELECT held, then R | The next page. While SELECT is held, every press of L or R turns one page. |
-| START | Back to the menu. Your setup is saved first. On `PAD KEYS`, START has to be held (see there). |
+| Up, Down, Left, Right | Move the cursor |
+| A | Open the page: bottom line `A:OPEN IT` |
+| SELECT | Back to the page you came from |
+| START | Leave SUPER SOUND LAB for the cartridge's menu. It asks first: `EXIT? START:YES  B:NO`. START again leaves, and your setup is saved first; B or any other button does not. |
 
-SELECT by itself turns the page as you let go of it.
+| Page | What it is for |
+| --- | --- |
+| `CHANNELS` | A sound, volume and echo for each of the 16 MIDI channels |
+| `PRESETS` | Whole setups, saved under a name and brought back |
+| `MY SOUNDS` | The sounds on the card: load them, hear them, adjust them |
+| `GAME SOUNDS` | Take the sounds out of game music files and sound fonts |
+| `SONGS` | Play MIDI files and game music from the card |
+| `PAD KEYS` | Play notes with the controller's buttons |
+| `VOICES` | What each of the eight voices is playing now |
+| `VISUALS` | Pictures that move with the music |
+| `MIDI CC` | A list of the MIDI controllers SUPER SOUND LAB answers, by number |
+| `FX` | The echo: how late, how loud, and which channels have it |
+| `OPTIONS` | The level, the tuning, MIDI THRU, a game song's bars |
+
+| On every page | |
+| --- | --- |
+| SELECT | Back to the main menu, with the cursor on the page you left |
+| B | The same, when the page is not inside something (a folder, a file, a list, a sound's settings): there B leaves that first. Not on `PAD KEYS`, where B is a note, nor on `VISUALS`. |
+| START | Nothing, but the bottom line says where the way out is: `EXIT IS ON THE MAIN MENU`. |
+
+Every button does its work as you press it.
+
+SUPER SOUND LAB is left from its main menu only, and only after START has
+been pressed twice, so that a stray press in the middle of playing does not
+end the session. From a page that is SELECT, START, START.
+
+Before release 30 the pages were a ring: SELECT was the next page, SELECT
+with L the page before, and START left from any page at once. A cartridge on release 30 or later with an older
+`SUPER SOUND LAB.SFC` on its card works as described here, but the line
+under the bottom line still reads `SELECT:NEXT PAGE`: copy the newer file
+to the card.
 
 While a game music file is playing, only the `SONGS` page is there
 (see `SONGS`).
@@ -343,7 +377,7 @@ shows how to begin instead: which sound channel 1 plays
 (`READY. CHANNEL 1 IS E.PIANO`), and what SELECT and START do. The voices
 take its place with the first note.
 
-Bottom line: `X:QUIET  SELECT+L:PAGE BACK`
+Bottom line: `X:QUIET  B:MAIN MENU`
 
 | Button | What it does |
 | --- | --- |
@@ -491,8 +525,9 @@ again.
 
 ### GAME SOUNDS
 
-For taking single sounds out of a game music file or a sound font and
-keeping them as sounds of your own.
+For taking sounds out of a game music file or a sound font and keeping
+them as sounds of your own: one at a time, or a game music file's whole set
+at once, as a preset.
 
 The page lists the files in `/spc` (and its folders) and the sound fonts in
 `/sf2`, marked `FONT`, under the line `GAME FILES AND FONTS` with the
@@ -514,7 +549,8 @@ the list. A game file's sound shows its size and `LOOP` or `ONCE`; a font's
 sound shows its length in milliseconds. `SAVED` marks one that is already on
 the card.
 
-Bottom line: `A:HEAR X:SAVE <>PAGE B:BACK`
+Bottom line: `A:HEAR X:SAVE Y:ALL B:BACK` in a game music file,
+`A:HEAR X:SAVE <>PAGE B:BACK` in a sound font.
 
 | Button | What it does |
 | --- | --- |
@@ -522,7 +558,55 @@ Bottom line: `A:HEAR X:SAVE <>PAGE B:BACK`
 | Left, Right | Move seven lines at a time |
 | A | Hear the sound. `MEASURING ITS PITCH` or `CONVERTING IT` may show first. `LONG: THIS IS ITS FIRST PART` means only the beginning fits for hearing. |
 | X | Save the sound to `/samples`: `SAVED TO THE CARD: MY SOUNDS` |
+| Y | In a game music file: set up the synthesizer from the whole file (see below). It asks first: `SET UP FROM IT? A:YES B:NO`, or offers a choice: `A:34+DRUMS  X:39 NO DRUMS` |
 | B | Back to the list of files |
+
+**The whole file at once (Y, then A).** Release 30 or later. The file's
+sounds are saved to `/samples` and loaded, the sounds that were loaded
+before are unloaded, and the file's sounds are put on the MIDI channels:
+the first on channel 1, the second on channel 2 and so on, starting again
+from the first if the file has fewer than sixteen. Every channel is set to
+share the voices and keeps its volume, pan and echo switch. The setup is
+also saved as a preset in the first free place on `PRESETS`, named after
+the game's folder and the file (`F-ZERO 01 OPENIN`). `SOUND 3 OF 20` shows
+while it works; it takes a few seconds.
+
+- The order is: the sounds the file's eight voices were set to when the
+  file was made, then the rest as the file lists them. A sound past the
+  sixteenth is loaded too: choose it on `CHANNELS`, or with a program
+  change after bank select 1 (its number is on `MY SOUNDS`).
+- `NOW USING:` and the preset's name means all of the file's sounds are in.
+  `IN USE: 34 OF ITS 47 SOUNDS` means the rest did not fit: sound memory
+  holds about 44K of a game's sounds and 34 sounds. The rest of it, about
+  6K and five sounds, is kept for the drum kit on channel 10: the
+  cartridge's own `KICK`, `SNARE` and `HAT` stay loaded, which between them
+  play every key of the kit, and two of the General MIDI drums find room
+  as you play them.
+- **Room for the drums, or more of the game's sounds.** When more of the
+  file's sounds would fit if nothing were kept for the drum kit, Y offers
+  the choice in place of its question, with the two counts:
+  `A:34+DRUMS  X:39 NO DRUMS`. A keeps the room for the drums. X uses it
+  for the game's sounds too (up to 50K and 39 sounds); channel 10 then
+  plays nothing, and the bottom line says `NO ROOM FOR` and the drum's
+  name. B does neither.
+- **To bring the drums back after X:** the bottom line says it,
+  `FOR DRUMS AGAIN: Y, THEN A`. Y and then A sets the file up again with
+  the room kept; the preset is made again under the same name. Using
+  another preset, or unloading a sound on `MY SOUNDS` (X), also makes room:
+  a drum is fetched again the next time its key is played.
+- Each sound is tuned by measurement so that middle C plays a C. A sound
+  with no clear pitch (most drums) plays at its recorded pitch on middle C.
+  A sound that is off can be tuned on `MY SOUNDS` (Right on the sound).
+- Channel 10 stays the drum kit. A key of the kit never plays anything
+  but a drum: if no drum for it is in memory, it is silent.
+- A sound is named after the game's folder and its number in the file
+  (`FZERO20`), or after the file if it is not in a folder. Two songs of a
+  game that share their sounds share the saved sounds too; nothing is
+  saved twice.
+- To go back: `PRESETS`, `FACTORY`. The game's preset stays in the list.
+- `NO FREE PRESET: DELETE ONE`: all 100 presets are in use.
+  `MY SOUNDS LIST IS FULL`: `/samples` holds 96 sounds; delete some on
+  `MY SOUNDS`.
 
 A saved sound is on the card only. Load it on the `MY SOUNDS` page.
 `SAVED: LOADS WHEN YOU LEAVE` means it took the place of a loaded sound of
@@ -622,10 +706,41 @@ and the name; about a second each) and keeps the result beside it as
   sound's worth of room (9,000 bytes) is free: `NOT CONVERTED YET: NO ROOM`.
   Unload a sound to make room.
 
-### ECHO+OPTIONS
+### MIDI CC
 
-The sound chip has one echo for all eight voices. Each channel chooses only
-whether its notes go through it.
+A list of every MIDI controller SUPER SOUND LAB answers, by number, for
+looking one up at the console. Nothing is set on this page.
+
+Bottom line: `<>PAGE LR:PART B:MAIN MENU`
+
+| Button | What it does |
+| --- | --- |
+| Up, Down | One line up or down |
+| Left, Right | Seven lines up or down |
+| L, R | To the part before, to the next part |
+| B | Back to the main menu |
+
+A `^` at the end of the top line, or a `V` at the end of the bottom line,
+means the list goes on in that direction.
+
+The list has four parts:
+
+| Part | What is in it |
+| --- | --- |
+| The first, with no heading | The controllers, in order of their numbers: `  7 VOLUME`, ` 78 VIBRATO DELAY` and so on. `(83 ON)` after a name means the controller is used while controller 83 is on; `(WAVES)` means it acts on the sounds `PWM`, `SWEEP`, `SYNPAD` and `RESO` only. |
+| `- RPN (100, 101, THEN 6) -` | The registered parameters, by their numbers: choose one with controllers 100 and 101, then set it with controller 6 |
+| `- NRPN (98, 99, THEN 6) -` | The non-registered parameters, the same way with controllers 98 and 99 |
+| `- THE CHIP'S REGISTERS -` | The controllers that write to the sound chip directly. Do not send these unless you mean to. |
+
+The page says what each controller is. Its range, and what the values mean,
+are in the separate document "Super MIDI Station: MIDI Implementation"
+(`MIDI-IMPLEMENTATION.md`).
+
+### FX
+
+The echo. (Until release 30 this page and `OPTIONS` were one,
+`ECHO+OPTIONS`.) The sound chip has one echo for all eight voices. Each
+channel chooses only whether its notes go through it.
 
 Bottom line: `<>SET A:HEAR LR:CH Y:ON/OFF`
 
@@ -636,18 +751,31 @@ Bottom line: `<>SET A:HEAR LR:CH Y:ON/OFF`
 | `ECHO REPEATS` | How much of each repeat goes round again: 0 is a single repeat, 10 a long tail |
 | `ECHO TONE` | The color of the repeats: `BRIGHT`, `WARM`, `DARK`, or one of eight frequency bands, shown as the range that is kept (for example `1.5-6.7 KHZ`) |
 | `ECHO WIDTH` | For a band: `NARROW`, `MEDIUM` or `WIDE` |
-| `MASTER LEVEL` | How loud all of SUPER SOUND LAB is, `0%` to `100%` in steps of five. A new cartridge has `60%` |
-| `TUNING` | All of SUPER SOUND LAB sharp or flat, up to 99 cents either way. The line also shows the pitch of A, for example `A=440.0` |
-| `MIDI THRU` | `OFF`, or `ON (IN TO OUT)`. When it is on, what arrives at MIDI IN is also sent out of MIDI OUT, so gear connected after the cartridge hears the same keyboard or sequencer |
-| `LEVELS AHEAD` | How far ahead of the sound the level bars of a game song are drawn, `0` to `120 MS` in steps of ten. A new cartridge has `100 MS` |
-
-The screen has room for seven of these nine lines. A `V` at the end of the
-seventh says there are more below, a `^` at the end of the first that
-there are more above: keep pressing Down or Up and the list moves.
 
 Under these, the last line shows a channel's number, its sound, `ECHO ON` or
 `ECHO OFF`, and how many of the sixteen channels use the echo, for example
 `01 E.PIANO  ECHO OFF  7/16`.
+
+| Button | What it does |
+| --- | --- |
+| Up, Down | Choose the line |
+| Left, Right | Change it |
+| L, R | Choose the channel shown |
+| Y | Echo on or off for that channel |
+| A | Play a test note on that channel (`THIS CHANNEL'S ECHO IS OFF` reminds you if it is) |
+
+### OPTIONS
+
+Four settings for all of SUPER SOUND LAB.
+
+Bottom line: `<>SET  B:MAIN MENU`
+
+| Line | What it sets |
+| --- | --- |
+| `MASTER LEVEL` | How loud all of SUPER SOUND LAB is, `0%` to `100%` in steps of five. A new cartridge has `60%` |
+| `TUNING` | All of SUPER SOUND LAB sharp or flat, up to 99 cents either way. The line also shows the pitch of A, for example `A=440.0` |
+| `MIDI THRU` | `OFF`, or `ON (IN TO OUT)`. When it is on, what arrives at MIDI IN is also sent out of MIDI OUT, so gear connected after the cartridge hears the same keyboard or sequencer |
+| `LEVELS AHEAD` | How far ahead of the sound the level bars of a game song are drawn, `0` to `120 MS` in steps of ten. A new cartridge has `100 MS` |
 
 About `MASTER LEVEL`:
 
@@ -702,9 +830,6 @@ About `LEVELS AHEAD`:
 | --- | --- |
 | Up, Down | Choose the line |
 | Left, Right | Change it |
-| L, R | Choose the channel shown |
-| Y | Echo on or off for that channel |
-| A | Play a test note on that channel (`THIS CHANNEL'S ECHO IS OFF` reminds you if it is) |
 | X | Undo a tuning that came in over MIDI: `EQUAL TUNING AGAIN` |
 
 ### PAD KEYS
@@ -746,16 +871,16 @@ caps show what each one does:
 The scales are `MAJOR`, `MINOR`, `DORIAN`, `MIXOLYDIAN`, `HARMONIC MINOR`,
 `PENTATONIC`, `PENTA MINOR`, `BLUES`, `WHOLE TONE` and `CHROMATIC`.
 
-SELECT works as on every page. START has to be **held** here, for about
-two thirds of a second, to go back to the menu: every other button is a
-note, and a touch of START in the middle of playing must not end the
-session. The line under the bottom line says so:
-`SELECT:NEXT  HOLD START:MENU`.
+SELECT works as on every page: it is the way back to the main menu, and
+the only one here, since B is a note. The A that opens the page from the
+main menu plays nothing; the buttons are notes once you have let go.
+START does nothing here, as on every page: the way out of SUPER SOUND LAB
+is on the main menu.
 
 ### PRESETS
 
-Twenty slots under the line `YOUR SETUPS:`, which also shows the cursor's
-place (`3/20`). A preset is a whole setup with a name: each channel's sound,
+One hundred slots under the line `YOUR SETUPS:`, which also shows the
+cursor's place (`3/100`). (Twenty before release 30.) A preset is a whole setup with a name: each channel's sound,
 volume, pan, echo switch and mode, the echo's settings, and which sounds are
 loaded.
 
@@ -777,11 +902,12 @@ into the first slot that is free; one you delete stays deleted.
 soon as you change anything, a volume for instance, and comes back when you
 save the setup or use a preset again.
 
-Bottom line: `A:USE X:SAVE HERE Y:DELETE`
+Bottom line: `A:USE X:SAVE Y:DELETE <>PAGE`
 
 | Button | What it does |
 | --- | --- |
 | Up, Down | Choose the slot |
+| Left, Right | Move seven lines at a time |
 | A | Use the preset: `NOW USING:` and its name. Of the sounds in `/samples`, the ones the preset was saved with are loaded and the others are taken out of memory (they stay on the card). `IN USE, BUT NO ROOM FOR 2` means two of its sounds did not fit in sound memory; their channels keep what they had. |
 | X | Save the setup as it is now in this slot. If the slot is in use it asks first: `SAVE OVER NO. 03? A:YES B:NO`. Then type the name. |
 | Y | Delete the preset. It asks first: `DELETE PRESET 03? A:YES B:NO` |
@@ -946,14 +1072,22 @@ The usual messages:
 | Controller 64 (sustain pedal), 66 (sostenuto) | Hold notes |
 | Controller 65, 5 (portamento on, time) | Glide between notes |
 | Controller 72 (release time) | How long notes take to stop |
+| Controller 2, 79 | Tremolo: its depth, and its rate |
+| Controller 4 | Auto-pan depth: the channel's notes move left and right, at the rate of controller 79 |
+| Controller 78, 77 | Vibrato delay and fade-in: the vibrato begins a moment into the note and grows |
+| Controller 73, 75 | Swell time and fall time: a note that rises slowly, and one that dies away by itself |
+| Controller 69 | Pitch modulation: the note is modulated by the voice below it |
+| Controller 70 | Sample start: where in its sample a note begins (sounds from the card) |
+| Controller 92, 94, 95 | The echo's amount, repeats and tone, until the MIDI file ends, you set the echo on the `FX` page, or controller 121 arrives |
 | Controller 102 | The channel's echo switch: 64 and above on, below 64 off |
 | Controller 120, 123 | All sound off, all notes off |
-| Controller 121 | Reset the channel's controllers |
+| Controller 121 | Reset the channel's controllers: also ends tremolo, auto-pan and pitch modulation, and returns the echo to the `FX` page's settings |
 | Controller 126, 127 | Mono (one note, with its own voice if one is free), poly |
 
 SUPER SOUND LAB understands many more: envelope, noise, pitch envelope, tuning,
-channel modes and system exclusive messages. Every one is listed, with its
-range, in the separate document "Super MIDI Station: MIDI Implementation"
+channel modes and system exclusive messages. Every controller is listed by
+number on the `MIDI CC` page, and every message, with its range, in the
+separate document "Super MIDI Station: MIDI Implementation"
 (`MIDI-IMPLEMENTATION.md`).
 
 Controllers 9, 14 to 31, 41, 46 to 63 and 104 to 119 write to the sound
@@ -962,7 +1096,7 @@ document says what each one writes.
 
 SUPER SOUND LAB sends the notes of the `PAD KEYS` page from MIDI OUT. What arrives
 at MIDI IN is passed on to MIDI OUT only if you switch `MIDI THRU` on
-(`ECHO+OPTIONS` page).
+(`OPTIONS` page).
 
 ## 7. SUPER DRUM & BASS III
 
