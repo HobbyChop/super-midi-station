@@ -37,7 +37,7 @@ O: yes. X: no.
 | | Altered | X | X | |
 | Note number | | 23 to 125 | 0 to 127 | Transmitted: the eight notes of the `PAD KEYS` scale |
 | | True voice | | 0 to 127 | The highest notes are limited by the sound chip's top pitch. |
-| Velocity | Note on | O (always 100) | O (1 to 127) | |
+| Velocity | Note on | O (always 100) | O (1 to 127) | Received velocity follows the `VELOCITY CURVE` setting (section 3). |
 | | Note off | X | X | A note on with velocity 0 is a note off. |
 | Aftertouch | Key's | X | X | |
 | | Channel's | X | X | |
@@ -116,7 +116,27 @@ controller 125 on a channel that is still listening.
 **Loudness.** Velocity, volume (controller 7) and expression (controller 11)
 are multiplied together and then squared: halving any one of them gives a
 quarter of the level. Pan (controller 10) keeps the same overall loudness
-from left to right.
+from left to right. From release 35 every note sounds, at the sound chip's
+lowest volume step at least, unless volume or expression is 0. Through
+release 34, notes below about velocity 17 at volume 100 were silent.
+
+**Velocity curve.** The `VELOCITY CURVE` setting on the cartridge's `SETTINGS`
+page (release 35) replaces the velocity of each note received at MIDI IN
+before the loudness calculation above. It is a setting of the cartridge, not
+of a preset.
+
+| Setting | Velocity used, for received velocity v | 32 becomes | 64 becomes | 96 becomes |
+| --- | --- | --- | --- | --- |
+| `SOFT 2` | 127 x (v / 127) ^ 0.5 | 64 | 90 | 110 |
+| `SOFT 1` | 127 x (v / 127) ^ 0.71 | 48 | 78 | 104 |
+| `NORMAL` (default) | v | 32 | 64 | 96 |
+| `HARD` | 127 x (v / 127) ^ 1.41 | 18 | 48 | 85 |
+| `FIXED 100` | 100 | 100 | 100 | 100 |
+
+The result is never below 1, and 127 stays 127 except with `FIXED 100`. The
+curve is not applied to MIDI files played from the SD card, to the notes of
+`PAD KEYS`, or to what MIDI THRU sends to MIDI OUT. The voice list on
+`VOICES` shows the velocity after the curve.
 
 **Pitch.** Bend, vibrato, glides and the pitch envelope are worked out 200
 times a second.

@@ -241,7 +241,10 @@ Three pages for checking a MIDI setup, and a fourth that tests the cartridge. SE
 
 ## SETTINGS
 
-`SETTINGS` in the menu's list is the cartridge's own settings page. It has one setting, `DEBUG FILE`, which is `OFF` by default; A changes it. The page requires firmware release 26 or later. Set to `ON`, the cartridge keeps a log in the file `DEBUG.TXT` on the SD card: a few lines at every start, and a line whenever a fault occurs. See "Sending a fault report".
+`SETTINGS` in the menu's list is the cartridge's own settings page. It has two settings. D-pad up and down select one; A, D-pad left and D-pad right change it. The page requires firmware release 26 or later.
+
+- **`DEBUG FILE`** is `OFF` by default. Set to `ON`, the cartridge keeps a log in the file `DEBUG.TXT` on the SD card: a few lines at every start, and a line whenever a fault occurs. See "Sending a fault report".
+- **`VELOCITY CURVE`** sets the velocity response for a keyboard or controller connected to MIDI IN. `NORMAL` is the default. `SOFT 1` and `SOFT 2` make light playing louder, `HARD` requires harder playing for the same level, and `FIXED 100` plays every note at velocity 100. The setting applies to every preset. MIDI files on the SD card play at their written velocities, and MIDI THRU passes velocity unchanged. Requires firmware release 35.
 
 Under `CONSOLE`, the page shows what the console reports about itself: the version of its CPU (`CPU V1` or `CPU V2`), the versions of its two picture chips (`PPU V1/V3`, for example), and whether it is an NTSC (`NTSC 60HZ`) or PAL (`PAL 50HZ`) console. Include this line with a fault report.
 
@@ -253,7 +256,7 @@ SUPER SOUND LAB receives the following on all sixteen channels. For on/off contr
 
 | Message | Function |
 | --- | --- |
-| Note on, note off | Notes 0 to 127, velocity 1 to 127. Release velocity is ignored. |
+| Note on, note off | Notes 0 to 127, velocity 1 to 127. Velocity from MIDI IN follows the `VELOCITY CURVE` setting. Release velocity is ignored. |
 | Pitch bend | 2 semitones up or down by default; the range is set with RPN 0. |
 | Program change, CC 0 (bank select) | Selects the channel's sound. Bank 0: GM programs 1 to 128. Bank 1: the program's own list, where 1 to 8 are the built-in sounds and a loaded sample has the number shown on `MY SOUNDS`. |
 | CC 1 (mod wheel) | Vibrato depth. |
