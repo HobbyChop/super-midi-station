@@ -2059,9 +2059,16 @@ Four and five blinks are not used.
 If you are asked for a fault report, or something keeps going wrong:
 
 1. In the menu choose `SETTINGS` and set `DEBUG FILE` to `ON`.
-2. Use the cartridge until the fault has happened again.
+2. Use the cartridge until the fault has happened again. If a program stops
+   responding, leave the console on for ten seconds before you switch off:
+   the cartridge needs that long to notice and write it down.
 3. Switch off, put the card in a computer and send the file `DEBUG.TXT` from
    the card's top folder with your report.
+
+From release 37 the file also says which program was running (a line when a
+program starts, and when you leave it for the menu), and has a line when a
+running program stops answering the cartridge or the cartridge itself stands
+still for ten seconds or more.
 
 If the cartridge does not get as far as the menu, the page cannot be reached.
 Put the card in a computer and make a plain text file named `cart.cfg` in its

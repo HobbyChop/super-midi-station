@@ -85,12 +85,14 @@ Four and five blinks are not used.
 ### Sending a fault report
 
 1. In the menu, select `SETTINGS` and set `DEBUG FILE` to `ON`.
-2. Use the cartridge until the fault has occurred again.
+2. Use the cartridge until the fault has occurred again. If a program stops responding, leave the console on for ten seconds before turning it off, so the cartridge can record it.
 3. Turn the console off, put the SD card in a computer, and send the file `DEBUG.TXT` from its root folder with the report, along with the `CONSOLE` line from the `SETTINGS` page.
 
 If the cartridge does not reach the menu, create a plain text file named `cart.cfg` in the SD card's root folder on a computer, with the one line `DEBUG FILE = ON`. The cartridge then keeps the log from its next start. Setting the line to `OFF`, or deleting the file, turns the log off.
 
 The log has no dates, because the cartridge has no clock. Each line carries the seconds since power-on, and the starts are numbered.
+
+From firmware release 37, the log also records which program was running, and adds a line when a running program stops responding or the cartridge itself stalls for ten seconds or more.
 
 ## The menu
 
