@@ -120,10 +120,10 @@ from left to right. From release 35 every note sounds, at the sound chip's
 lowest volume step at least, unless volume or expression is 0. Through
 release 34, notes below about velocity 17 at volume 100 were silent.
 
-**Velocity curve.** The `VELOCITY CURVE` setting on the cartridge's `SETTINGS`
-page (release 35) replaces the velocity of each note received at MIDI IN
-before the loudness calculation above. It is a setting of the cartridge, not
-of a preset.
+**Velocity curve.** The `VELOCITY CURVE` setting on SUPER SOUND LAB's `OPTIONS`
+page (release 36; release 35 had it on the cartridge's `SETTINGS` page)
+replaces the velocity of each note received at MIDI IN before the loudness
+calculation above. It is saved with the program's setup, not with a preset.
 
 | Setting | Velocity used, for received velocity v | 32 becomes | 64 becomes | 96 becomes |
 | --- | --- | --- | --- | --- |

@@ -210,23 +210,15 @@ listed.
 
 ### SETTINGS
 
-`SETTINGS` in the menu's list is the cartridge's own settings page. Up and
-down choose a line, A (or left or right) changes it, and START goes back to
-the menu. Under the list the page
+`SETTINGS` in the menu's list is the cartridge's own settings page. A (or
+left or right) changes the chosen line, up and down choose when there is
+more than one, and START goes back to the menu. Under the list the page
 says what the change came to: `KEPT ON THE CARD`, or that the card did not
 take it.
 
 | Setting | What it does |
 | --- | --- |
 | `DEBUG FILE` | `OFF` as the cartridge comes. `ON`: the cartridge keeps a record on its card, in the file `DEBUG.TXT`: a few lines at every start, and a line whenever something happens that should not. It is there for a fault report: see section 13. |
-| `VELOCITY CURVE` | How hard a keyboard connected to MIDI IN has to be played. `NORMAL` as the cartridge comes. `SOFT 1` and `SOFT 2` make light playing louder. `HARD` takes harder playing for the same loudness. `FIXED 100` plays every note at velocity 100. Right and left step through the five choices; A goes to the next one. Needs firmware release 35. |
-
-`VELOCITY CURVE` acts on notes arriving at MIDI IN, in SUPER SOUND LAB and in
-any other program that plays them with the same synthesizer. It is the
-cartridge's setting, not part of a preset: it stays as it is whatever preset
-is loaded. MIDI files on the card play at the velocities written in them,
-`PAD KEYS` always plays at 100, and MIDI THRU passes notes on with the
-velocity they arrived with.
 
 Under `CONSOLE` the page shows what the console reports about itself: the
 version of its CPU (`CPU V1` or `CPU V2`), the versions of its two picture
@@ -329,7 +321,7 @@ two columns.
 | `VISUALS` | Pictures that move with the music |
 | `MIDI CC` | A list of the MIDI controllers SUPER SOUND LAB answers, by number |
 | `FX` | The echo: how late, how loud, and which channels have it |
-| `OPTIONS` | The level, the tuning, MIDI THRU, a game song's bars |
+| `OPTIONS` | The level, the tuning, MIDI THRU, a game song's bars, the velocity curve |
 
 | On every page | |
 | --- | --- |
@@ -783,7 +775,7 @@ Under these, the last line shows a channel's number, its sound, `ECHO ON` or
 
 ### OPTIONS
 
-Four settings for all of SUPER SOUND LAB.
+Five settings for all of SUPER SOUND LAB.
 
 Bottom line: `<>SET  B:MAIN MENU`
 
@@ -793,6 +785,7 @@ Bottom line: `<>SET  B:MAIN MENU`
 | `TUNING` | All of SUPER SOUND LAB sharp or flat, up to 99 cents either way. The line also shows the pitch of A, for example `A=440.0` |
 | `MIDI THRU` | `OFF`, or `ON (IN TO OUT)`. When it is on, what arrives at MIDI IN is also sent out of MIDI OUT, so gear connected after the cartridge hears the same keyboard or sequencer |
 | `LEVELS AHEAD` | How far ahead of the sound the level bars of a game song are drawn, `0` to `120 MS` in steps of ten. A new cartridge has `100 MS` |
+| `VELOCITY CURVE` | How hard a keyboard connected to MIDI IN has to be played: `SOFT 2`, `SOFT 1`, `NORMAL`, `HARD` or `FIXED 100`. A new cartridge has `NORMAL`. Needs firmware release 36 |
 
 About `MASTER LEVEL`:
 
@@ -842,6 +835,25 @@ About `LEVELS AHEAD`:
   with the sound.
 - The setting is kept on the card with your setup. Presets do not change
   it.
+
+About `VELOCITY CURVE`:
+
+- It is for the keyboard or controller you play. `SOFT 1` and `SOFT 2`
+  make light playing louder, `SOFT 2` the more so. `HARD` takes harder
+  playing for the same loudness. `FIXED 100` plays every note at velocity
+  100, however it is struck. `NORMAL` is the response of every release
+  before.
+- Right and left step through the five; they stop at `SOFT 2` and at
+  `FIXED 100`.
+- It acts on notes arriving at MIDI IN. MIDI files on the card play at the
+  velocities written in them, `PAD KEYS` always plays at 100, and MIDI THRU
+  passes notes on with the velocity they arrived with.
+- Drums follow it like every other sound.
+- The setting is kept on the card with your setup. Presets do not change
+  it. It is SUPER SOUND LAB's own: the cartridge's other programs do not
+  use it.
+- Release 35 had this setting on the cartridge's `SETTINGS` page instead.
+  From release 36 it is here only.
 
 | Button | What it does |
 | --- | --- |
@@ -1095,7 +1107,7 @@ The usual messages:
 
 | Message | What it does |
 | --- | --- |
-| Note on, note off, velocity | Play notes: eight at a time; a ringing drum makes way first, then the oldest note. Velocity sets the level, by the `VELOCITY CURVE` chosen on the `SETTINGS` page |
+| Note on, note off, velocity | Play notes: eight at a time; a ringing drum makes way first, then the oldest note. Velocity sets the level, by the `VELOCITY CURVE` chosen on the `OPTIONS` page |
 | Program change | Chooses the channel's sound (above) |
 | Bank select (controller 0) | 0: General MIDI numbers. 1: SUPER SOUND LAB's own list |
 | Pitch bend | Bends the channel's notes. The range starts at 2 semitones and is set with RPN 0 |
@@ -1844,7 +1856,7 @@ saved while there is no card.
 
 | What | Where | When |
 | --- | --- | --- |
-| Your setup: each channel's sound, volume, pan, echo switch and mode; the echo's settings; the tuning; the `PAD KEYS` key, scale, octave and channel; the `AUTO` time | `/synth.cfg` | Two seconds after the last change. While a note is sounding SUPER SOUND LAB waits, half a minute at most. Also when you leave with START. |
+| Your setup: each channel's sound, volume, pan, echo switch and mode; the echo's settings; the tuning; the `PAD KEYS` key, scale, octave and channel; the `AUTO` time; the `VELOCITY CURVE` | `/synth.cfg` | Two seconds after the last change. While a note is sounding SUPER SOUND LAB waits, half a minute at most. Also when you leave with START. |
 | Presets | `/presets` | When you save one |
 | A sound's settings | The sound's own file | When you leave its settings with B or SELECT, or SUPER SOUND LAB with START |
 | Which sounds are loaded | Each sound's own file | When you load or unload it |
@@ -1890,7 +1902,6 @@ Its other three pages save nothing.
 | What | Where | When |
 | --- | --- | --- |
 | `DEBUG FILE`, on or off | `/cart.cfg`, plain text | When you change it on the page |
-| `VELOCITY CURVE` | `/cart.cfg`, plain text | When you change it on the page |
 | The cartridge's record, while `DEBUG FILE` is `ON` | `/DEBUG.TXT`, plain text, always 64 KB | A second and a half after every start, and after anything that should not happen |
 
 With `DEBUG FILE` off, neither file is written, and a card that has never had
